@@ -1,0 +1,13 @@
+{
+  "name": "task-4-dom-manipulation",
+  "version": "1.0.0",
+  "description": "Cognifyz Full Stack Internship Level 2 Task 4",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.0"
+  }
+}
