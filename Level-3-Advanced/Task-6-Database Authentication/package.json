@@ -1,0 +1,15 @@
+{
+  "name": "task-6-database-and-auth",
+  "version": "1.0.0",
+  "description": "Cognifyz Full Stack Internship Level 3 Task 6 Persistence and User Authentication",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "ejs": "^3.1.10",
+    "express": "^4.21.0",
+    "express-session": "^1.18.1"
+  }
+}
