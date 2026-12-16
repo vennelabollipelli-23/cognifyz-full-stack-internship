@@ -1,0 +1,13 @@
+{
+  "name": "task-7-advanced-api-usage",
+  "version": "1.0.0",
+  "description": "Cognifyz Full Stack Internship Level 4 Task 7 External API Integration",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.0"
+  }
+}
