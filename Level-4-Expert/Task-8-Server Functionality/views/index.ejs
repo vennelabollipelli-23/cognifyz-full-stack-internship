@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Level 4 Task 8 - Server Functionality</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+</head>
+<body class="bg-light">
+  <nav class="navbar navbar-dark bg-dark mb-4">
+    <div class="container">
+      <span class="navbar-brand fw-bold">Cognifyz Level 4 — Task 8 (Server Functionality)</span>
+      <span class="badge text-bg-info">Cache Entries: <%= cacheSize %></span>
+    </div>
+  </nav>
+
+  <main class="container pb-5" style="max-width: 860px;">
+    <div class="card shadow-sm p-4 mb-4">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <h1 class="h4 fw-bold mb-0">Cached Server Report &amp; Request Telemetry</h1>
+        <span class="badge <%= report.cacheStatus === 'HIT' ? 'text-bg-success' : 'text-bg-warning' %>">
+          Cache: <%= report.cacheStatus %> (30s TTL)
+        </span>
+      </div>
+
+      <form action="/" method="GET" class="row g-2 align-items-center">
+        <div class="col-sm-8">
+          <select name="category" class="form-select">
+            <option value="All" <%= category === 'All' ? 'selected' : '' %>>All Categories</option>
+            <option value="Backend" <%= category === 'Backend' ? 'selected' : '' %>>Backend</option>
+            <option value="Performance" <%= category === 'Performance' ? 'selected' : '' %>>Performance</option>
+            <option value="Reliability" <%= category === 'Reliability' ? 'selected' : '' %>>Reliability</option>
+          </select>
+        </div>
+        <div class="col-sm-4 d-grid">
+          <button type="submit" class="btn btn-primary fw-semibold">Load Report</button>
+        </div>
+      </form>
+
+      <div class="mt-4">
+        <% report.items.forEach(item => { %>
+          <div class="border rounded p-3 mb-2 bg-white d-flex justify-content-between align-items-center">
+            <div>
+              <div class="fw-semibold"><%= item.name %></div>
+              <small class="text-muted">Category: <%= item.category %></small>
+            </div>
+            <span class="badge text-bg-secondary"><%= item.latencyMs %> ms</span>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+
+    <div class="card shadow-sm p-4">
+      <h2 class="h5 fw-bold mb-3">Recent Request Log</h2>
+      <div class="table-responsive">
+        <table class="table table-sm table-striped mb-0">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Method</th>
+              <th>Path</th>
+              <th>Status</th>
+              <th>Duration</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% logs.forEach(entry => { %>
+              <tr>
+                <td><%= entry.timestamp %></td>
+                <td><%= entry.method %></td>
+                <td><%= entry.path %></td>
+                <td><%= entry.status %></td>
+                <td><%= entry.durationMs %> ms</td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
